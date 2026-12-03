@@ -1,3 +1,4 @@
 export function parseInput(input) {    
-    return [input];
+    const cells = input.split('\n').map(row => row.split(""))
+    return [cells];
 }

@@ -63,7 +63,6 @@ function rearrangeProgram(program, order, current) {
         a[b] = [...array.slice(index1+1), ...array.slice(0, index1+1)].reverse()
         return a
     }, {})
-    console.log(distances)
     for (let color of program) {
         if (remaining[color]) remaining[color]++
         else remaining[color] = 1
@@ -79,7 +78,5 @@ function rearrangeProgram(program, order, current) {
             }
         }
     }
-    // console.log(remaining)
-    // console.log(output)
     return output
 }
