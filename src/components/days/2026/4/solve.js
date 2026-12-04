@@ -2,13 +2,13 @@ import { v8_0_0 } from "pixi.js";
 
 export function solvePart1(input) {
     let instructionCount = 0
-    let debug = input.length < 10
+    // let debug = input.length < 10
     const colors = ['r', 'o', 'y', 'g', 'b', 'v']
-    if (debug) {
+    // if (debug) {
         for (let barcode of input) {
             instructionCount += findFittingPatternLength(colors, barcode)
         }
-    }
+    // }
     return instructionCount;
 }
 
