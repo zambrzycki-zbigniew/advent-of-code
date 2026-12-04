@@ -3,6 +3,8 @@ name: Update GitHub Pages JSON
 on:
   schedule:
     - cron: '0 * * * *' # hourly; steps gate by date window
+  push:
+    branches: ['main']
   workflow_dispatch:
 
 permissions:
