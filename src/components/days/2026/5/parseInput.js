@@ -1,3 +1,4 @@
-export function parseInput(input) {    
-    return [input];
+export function parseInput(input) {
+    const buttons = input.slice(1, -1).split('] [')
+    return [buttons];
 }
