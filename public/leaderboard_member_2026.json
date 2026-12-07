@@ -1,56 +1,44 @@
 {
   "stars": 12,
-  "id": 3788958,
-  "last_star_ts": 1796573678,
   "completion_day_level": {
     "2": {
       "1": {
-        "star_index": 2,
-        "get_star_ts": 1796207059
+        "get_star_ts": 1796207059,
+        "star_index": 2
       },
       "2": {
-        "star_index": 3,
-        "get_star_ts": 1796210836
+        "get_star_ts": 1796210836,
+        "star_index": 3
       }
     },
     "1": {
-      "1": {
-        "get_star_ts": 1796120049,
-        "star_index": 0
-      },
       "2": {
         "get_star_ts": 1796120208,
         "star_index": 1
-      }
-    },
-    "6": {
-      "2": {
-        "star_index": 14,
-        "get_star_ts": 1796573678
       },
       "1": {
-        "get_star_ts": 1796565416,
-        "star_index": 12
+        "get_star_ts": 1796120049,
+        "star_index": 0
       }
     },
     "5": {
-      "1": {
-        "star_index": 10,
-        "get_star_ts": 1796468079
-      },
       "2": {
         "get_star_ts": 1796469868,
         "star_index": 11
+      },
+      "1": {
+        "star_index": 10,
+        "get_star_ts": 1796468079
       }
     },
-    "3": {
+    "6": {
       "1": {
-        "star_index": 4,
-        "get_star_ts": 1796302769
+        "get_star_ts": 1796565416,
+        "star_index": 12
       },
       "2": {
-        "star_index": 5,
-        "get_star_ts": 1796310135
+        "star_index": 14,
+        "get_star_ts": 1796573678
       }
     },
     "4": {
@@ -62,8 +50,20 @@
         "get_star_ts": 1796405570,
         "star_index": 9
       }
+    },
+    "3": {
+      "2": {
+        "get_star_ts": 1796310135,
+        "star_index": 5
+      },
+      "1": {
+        "star_index": 4,
+        "get_star_ts": 1796302769
+      }
     }
   },
-  "name": "zambrzycki-zbigniew",
-  "local_score": 132
+  "id": 3788958,
+  "local_score": 132,
+  "last_star_ts": 1796573678,
+  "name": "zambrzycki-zbigniew"
 }
