@@ -76,6 +76,7 @@ self.onmessage = async function (event) {
         }
     } catch (error) {
         console.error("Error in worker:", error);
+        console.error(error.message);
         self.postMessage({
             type: "error",
             error: `Failed to process task: ${error.message}`,
