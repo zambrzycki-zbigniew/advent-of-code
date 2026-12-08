@@ -1,18 +1,15 @@
 {
-  "name": "zambrzycki-zbigniew",
   "stars": 16,
-  "local_score": 176,
   "id": 3788958,
-  "last_star_ts": 1796716991,
   "completion_day_level": {
-    "6": {
-      "1": {
-        "get_star_ts": 1796565416,
-        "star_index": 12
-      },
+    "8": {
       "2": {
-        "get_star_ts": 1796573678,
-        "star_index": 14
+        "star_index": 19,
+        "get_star_ts": 1796716991
+      },
+      "1": {
+        "star_index": 18,
+        "get_star_ts": 1796710036
       }
     },
     "5": {
@@ -25,6 +22,46 @@
         "get_star_ts": 1796468079
       }
     },
+    "3": {
+      "1": {
+        "star_index": 4,
+        "get_star_ts": 1796302769
+      },
+      "2": {
+        "get_star_ts": 1796310135,
+        "star_index": 5
+      }
+    },
+    "6": {
+      "1": {
+        "star_index": 12,
+        "get_star_ts": 1796565416
+      },
+      "2": {
+        "get_star_ts": 1796573678,
+        "star_index": 14
+      }
+    },
+    "1": {
+      "1": {
+        "get_star_ts": 1796120049,
+        "star_index": 0
+      },
+      "2": {
+        "get_star_ts": 1796120208,
+        "star_index": 1
+      }
+    },
+    "4": {
+      "1": {
+        "get_star_ts": 1796393648,
+        "star_index": 6
+      },
+      "2": {
+        "get_star_ts": 1796405570,
+        "star_index": 9
+      }
+    },
     "2": {
       "2": {
         "get_star_ts": 1796210836,
@@ -33,36 +70,6 @@
       "1": {
         "star_index": 2,
         "get_star_ts": 1796207059
-      }
-    },
-    "4": {
-      "1": {
-        "star_index": 6,
-        "get_star_ts": 1796393648
-      },
-      "2": {
-        "star_index": 9,
-        "get_star_ts": 1796405570
-      }
-    },
-    "3": {
-      "2": {
-        "get_star_ts": 1796310135,
-        "star_index": 5
-      },
-      "1": {
-        "star_index": 4,
-        "get_star_ts": 1796302769
-      }
-    },
-    "8": {
-      "2": {
-        "get_star_ts": 1796716991,
-        "star_index": 19
-      },
-      "1": {
-        "star_index": 18,
-        "get_star_ts": 1796710036
       }
     },
     "7": {
@@ -74,16 +81,9 @@
         "get_star_ts": 1796675408,
         "star_index": 17
       }
-    },
-    "1": {
-      "2": {
-        "get_star_ts": 1796120208,
-        "star_index": 1
-      },
-      "1": {
-        "star_index": 0,
-        "get_star_ts": 1796120049
-      }
     }
-  }
+  },
+  "name": "zambrzycki-zbigniew",
+  "last_star_ts": 1796716991,
+  "local_score": 176
 }
