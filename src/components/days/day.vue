@@ -15,7 +15,7 @@
           <v-row>
             <v-col>
               <div v-if="result[0] !== null">{{ result[0] }}</div>
-              <v-progress-circular indeterminate v-else-if="canRun" />
+              <v-progress-circular indeterminate v-else-if="rawInput" />
               <div v-else class="text-caption">No input yet</div>
             </v-col>
           </v-row>
@@ -37,7 +37,7 @@
           <v-row>
             <v-col>
               <div v-if="result[1] !== null">{{ result[1] }}</div>
-              <v-progress-circular indeterminate v-else-if="canRun" />
+              <v-progress-circular indeterminate v-else-if="rawInput" />
               <div v-else class="text-caption">No input yet</div>
             </v-col>
           </v-row>
@@ -96,7 +96,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch, onUnmounted, computed } from "vue";
+import { ref, onMounted, watch, onUnmounted } from "vue";
 import Showcase from "../showcase.vue";
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -105,11 +105,7 @@ const props = defineProps({
     type: Number,
     required: true,
   },
-  inputs: {
-    type: Array,
-    required: true,
-  },
-  exampleInputs: {
+  exampleTexts: {
     type: Array,
     required: true,
   },
@@ -120,14 +116,6 @@ const props = defineProps({
   },
   day: {
     type: Number,
-    required: true,
-  },
-  differentExamples: {
-    type: Boolean,
-    required: true,
-  },
-  dataLoaded: {
-    type: Boolean,
     required: true,
   },
   rawInput: {
@@ -146,7 +134,6 @@ const result = ref([null, null]);
 const resultTime = ref([null, null]);
 const isCalculating = ref(false);
 let worker;
-const canRun = computed(() => props.inputs && props.inputs.length > 0);
 
 const peekInputText = ref("");
 const peekPart1Solution = ref(null);
@@ -158,24 +145,6 @@ const peekPromise = ref(new Promise((r) => r));
 const peekBanter = ref(
   "There's a toll on this road—you need to provide your input and solutions before you can check how I got mine!"
 );
-const deepClone = (val) => {
-  if (val === null || typeof val !== "object") return val;
-  if (val instanceof Date) return new Date(val.getTime());
-  if (val instanceof Set) return new Set(Array.from(val, deepClone));
-  if (Array.isArray(val)) return val.map(deepClone);
-  return Object.fromEntries(Object.entries(val).map(([k, v]) => [k, deepClone(v)]));
-};
-const cloneForWorker = (value) => {
-  if (typeof structuredClone === "function") {
-    try {
-      return structuredClone(value);
-    } catch (err) {
-      /* ignore and fallback */
-    }
-  }
-  return deepClone(value);
-};
-
 const closeDialog = () => {
   showcaseDialog.value = false;
 };
@@ -186,42 +155,32 @@ const devBypass = () => {
   showcaseDialog.value = false;
 };
 
-const checkSolutions = async () => {
+const postTask = (type, rawInput, peek = false) => {
+  worker.postMessage({ type, year: props.year, day: props.day, rawInput, peek });
+};
+
+const checkSolutions = () => {
   try {
-    const parseModule = await import(
-      `@/components/days/${props.year}/${props.day}/parseInput.js`
-    );
-    let peekInput = parseModule.parseInput(peekInputText.value);
     const part1Correct =
       parseInt(peekPart1Solution.value) === parseInt(result.value[0]);
     const part2Correct =
       parseInt(peekPart2Solution.value) === parseInt(result.value[1]);
     const inputMatches =
-      JSON.stringify(peekInput) === JSON.stringify(props.inputs);
+      peekInputText.value.replace(/\r\n/g, "\n") === props.rawInput.replace(/\r\n/g, "\n");
     if (!(part1Correct && part2Correct) && !inputMatches) {
       peekBanter.value = "'aight, let me see...";
       peekPromise.value = new Promise((resolve) => setTimeout(resolve, 1000));
       peekLoading.value = true;
-      worker.postMessage({
-        type: "solvePart1",
-        year: props.year,
-        day: props.day,
-        inputs: cloneForWorker(peekInput),
-        peek: true,
-      });
-      worker.postMessage({
-        type: "solvePart2",
-        year: props.year,
-        day: props.day,
-        inputs: cloneForWorker(peekInput),
-        peek: true,
-      });
+      peekSolutions.value = [null, null];
+      postTask("solvePart1", peekInputText.value, true);
+      postTask("solvePart2", peekInputText.value, true);
     } else {
       peekBanter.value =
         "Trying to swindle an elf with a gun using his own solutions? No wonder you couldn't come up with your own!";
     }
   } catch (error) {
     console.error("Error in checkSolutions:", error);
+    peekLoading.value = false;
     peekBanter.value =
       "Something went wrong. If anyone asks, we've never seen each other.";
   }
@@ -234,6 +193,14 @@ onMounted(() => {
 
   worker.onmessage = (event) => {
     const { type, partialResult, peek, durationMs } = event.data;
+    if (type === "error") {
+      console.error(event.data.error);
+      if (peek) {
+        peekLoading.value = false;
+        peekBanter.value = "Something went wrong. If anyone asks, we've never seen each other.";
+      }
+      return;
+    }
     if (!peek) {
       if (type === "solvePart1") {
         result.value[0] = partialResult;
@@ -255,7 +222,7 @@ onMounted(() => {
           results: [[exampleResult.value[0]], [exampleResult.value[1]]],
           times: [...exampleTime.value],
         });
-      } else if (type === "error") console.error(event.data.error);
+      }
     } else {
       if (type === "solvePart1") peekSolutions.value[0] = partialResult;
       else if (type === "solvePart2") peekSolutions.value[1] = partialResult;
@@ -284,58 +251,22 @@ onMounted(() => {
   };
 
   watch(
-    () => [
-      props.inputs,
-      props.part,
-      props.exampleInputs,
-      props.differentExamples,
-      props.dataLoaded,
+    [
+      () => props.year,
+      () => props.day,
+      () => props.part,
+      () => props.rawInput,
+      () => props.exampleTexts[0],
+      () => props.exampleTexts[1],
     ],
-    ([newInputs, newPart, newExample, newDifferentExamples, newDataLoaded]) => {
+    ([, , part, rawInput, example1, example2]) => {
       allowPeek.value = false;
-      if (newInputs && newInputs.length > 0 && newDataLoaded) {
-        isCalculating.value = true;
-        if (newExample && newExample.length > 0) {
-          if (newPart === 1 || newPart === null) {
-            worker.postMessage({
-              type: "examplePart1",
-              year: props.year,
-              day: props.day,
-              example: cloneForWorker(newExample),
-              differentExamples: newDifferentExamples,
-            });
-          }
-          if (newPart === 2 || newPart === null) {
-            worker.postMessage({
-              type: "examplePart2",
-              year: props.year,
-              day: props.day,
-              example: cloneForWorker(newExample),
-              differentExamples: newDifferentExamples,
-            });
-          }
-        }
-        if (newPart === 1 || newPart === null) {
-          worker.postMessage({
-            type: "solvePart1",
-            year: props.year,
-            day: props.day,
-            inputs: cloneForWorker(newInputs),
-            rawInput: props.rawInput,
-          });
-        }
-        if (newPart === 2 || newPart === null) {
-          worker.postMessage({
-            type: "solvePart2",
-            year: props.year,
-            day: props.day,
-            inputs: cloneForWorker(newInputs),
-            rawInput: props.rawInput,
-          });
-        }
-      }
+      if (example1 && (part === 1 || part === null)) postTask("examplePart1", example1);
+      if (example2 && (part === 2 || part === null)) postTask("examplePart2", example2);
+      if (part === 1 || part === null) postTask("solvePart1", rawInput);
+      if (part === 2 || part === null) postTask("solvePart2", rawInput);
     },
-    { immediate: true, deep: true }
+    { immediate: true }
   );
 });
 

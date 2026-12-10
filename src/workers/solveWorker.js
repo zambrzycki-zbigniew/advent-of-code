@@ -21,64 +21,52 @@ if (typeof document === "undefined") {
 }
 
 self.onmessage = async function (event) {
-    const { type, year, day, inputs, part, example, differentExamples, peek, rawInput } = event.data;
+    const message = event.data;
+    if (message === null || typeof message !== "object" || typeof message.type !== "string") {
+        self.postMessage({
+            type: "error",
+            error: message === null
+                ? "Invalid solver task message: received null."
+                : "Invalid solver task message: expected an object with a string type.",
+        });
+        return;
+    }
+
+    const { type, year, day, peek, rawInput } = message;
 
     try {
+        const isExample = type === "examplePart1" || type === "examplePart2";
+        const isPart1 = type === "solvePart1" || type === "examplePart1";
+        if (!isExample && type !== "solvePart1" && type !== "solvePart2") {
+            throw new Error("Invalid task type.");
+        }
+        if (typeof rawInput !== "string") {
+            throw new Error("Expected raw input text.");
+        }
+
         const targetYear = year ?? 2024;
         const solverModule = await import(`../components/days/${targetYear}/${day}/solve.js`);
         const parseModule = await import(`../components/days/${targetYear}/${day}/parseInput.js`);
         const { solvePart1, solvePart2 } = solverModule;
-        const { parseInput } = parseModule;
+        const solve = isPart1 ? solvePart1 : solvePart2;
 
-        const withDuration = async (fn, args = []) => {
-            const normalizedArgs = Array.isArray(args) ? args : [args];
-            const start = performance.now();
-            let result = fn(...normalizedArgs);
-            if(result instanceof Promise) result = await result
-            const duration = Number((performance.now() - start).toFixed(4));
-            return { result, duration };
-        };
+        const parseStart = performance.now();
+        const parsed = await parseModule.parseInput(rawInput);
+        const parseDurationMs = Number((performance.now() - parseStart).toFixed(4));
 
-        const resolveInputs = async () => {
-            if (rawInput !== undefined && rawInput !== null) {
-                const { result, duration } = await withDuration(parseInput, [rawInput]);
-                return { parsed: result, parseDuration: duration };
-            }
-            return { parsed: inputs, parseDuration: 0 };
-        };
-
-        if (type === "solvePart1") {
-            const { parsed, parseDuration } = await resolveInputs();
-            const { result, duration } = await withDuration(solvePart1, parsed);
-            self.postMessage({ type, partialResult: result, peek, durationMs: duration + parseDuration, parseDurationMs: parseDuration });
-        } else if (type === "solvePart2") {
-            const { parsed, parseDuration } = await resolveInputs();
-            const { result, duration } = await withDuration(solvePart2, parsed);
-            self.postMessage({ type, partialResult: result, peek, durationMs: duration + parseDuration, parseDurationMs: parseDuration });
-        } else if (type === "examplePart1") {
-            const example1 = differentExamples ? example[0] : example;
-            if (example) {
-                const { result, duration } = await withDuration(solvePart1, example1);
-                self.postMessage({ type, partialResult: result, durationMs: duration });
-            } else {
-                self.postMessage({ type, partialResult: null, durationMs: null });
-            }
-        } else if (type === "examplePart2") {
-            const example2 = differentExamples ? example[1] : example;
-            if (example) {
-                const { result, duration } = await withDuration(solvePart2, example2);
-                self.postMessage({ type, partialResult: result, durationMs: duration });
-            } else {
-                self.postMessage({ type, partialResult: null, durationMs: null });
-            }
-        } else {
-            self.postMessage({ error: "Invalid task type." });
-        }
+        // Parser output stays local to the worker, including circular references.
+        const args = Array.isArray(parsed) ? parsed : [parsed];
+        const solveStart = performance.now();
+        const partialResult = await solve(...args);
+        const solveDurationMs = Number((performance.now() - solveStart).toFixed(4));
+        const durationMs = isExample || peek ? solveDurationMs : solveDurationMs + parseDurationMs;
+        self.postMessage({ type, partialResult, peek, durationMs, parseDurationMs });
     } catch (error) {
         console.error("Error in worker:", error);
         console.error(error.message);
         self.postMessage({
             type: "error",
+            peek,
             error: `Failed to process task: ${error.message}`,
         });
     }

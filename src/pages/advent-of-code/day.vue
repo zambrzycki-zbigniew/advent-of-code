@@ -152,9 +152,8 @@
       </Transition>
       <v-textarea v-model="text" hide-details label="Input" class="monospaced-textarea" rows="10" outlined
         disabled></v-textarea>
-      <DayComponent v-if="DayComponent && inputs.length > 0" :inputs="inputs" :exampleInputs="exampleInputs"
-        :part="part" :year="year" :day="day" :differentExamples="differentExamples" :dataLoaded="dataLoaded"
-        :rawInput="text" @onExample="handleExampleResults" />
+      <DayComponent v-if="text" :example-texts="differentExamples ? exampleTexts : [exampleText, exampleText]"
+        :part="part" :year="year" :day="day" :raw-input="text" @onExample="handleExampleResults" />
     </v-container>
     <v-container v-else class="d-flex align-center justify-center" style="min-height: 300px">
       <div class="text-center">
@@ -194,11 +193,8 @@ const props = defineProps({
 const text = ref("");
 const exampleText = ref("");
 const exampleTexts = ref(["", ""]);
-const inputs = ref([]);
-const exampleInputs = ref([]);
 const dayTitle = ref("");
 // const DayComponent = shallowRef(null);
-const parseInput = ref(null);
 const differentExamples = ref(false);
 const dataLoaded = ref(false);
 const exampleResults = ref([
@@ -297,15 +293,6 @@ const loadTitle = async (year, day) => {
   if (fetched) dayTitle.value = fetched;
 };
 
-const normalizeParseResult = (value, sourceLabel) => {
-  if (Array.isArray(value)) return value;
-  const type = value === null ? "null" : typeof value;
-  console.warn(
-    `parseInput expected to return an array (${sourceLabel}), got ${type}; ignoring value.`
-  );
-  return [];
-};
-
 const safeFetchText = async (url) => {
   try {
     const res = await fetch(url);
@@ -330,10 +317,6 @@ const loadDayData = async (day) => {
   exampleText.value = "";
   exampleTexts.value = ["", ""];
   try {
-    const parseModule = await import(
-      `@/components/days/${props.year}/${day}/parseInput.js`
-    );
-    parseInput.value = parseModule.parseInput;
     const inputUrl = `${basePath}inputs/${props.year}/${day}.txt`;
     const shouldFetchExamples =
       Array.isArray(props.examples) &&
@@ -360,29 +343,6 @@ const loadDayData = async (day) => {
       !exampleTexts.value[0].includes("<!DOCTYPE html>") &&
       !!exampleTexts.value[1] &&
       !exampleTexts.value[1].includes("<!DOCTYPE html>");
-    inputs.value = text.value
-      ? normalizeParseResult(parseInput.value(text.value), "input")
-      : [];
-    if (
-      differentExamples.value &&
-      exampleTexts.value[0] &&
-      exampleTexts.value[1]
-    )
-      exampleInputs.value = [
-        normalizeParseResult(
-          parseInput.value(exampleTexts.value[0]),
-          "example 1"
-        ),
-        normalizeParseResult(
-          parseInput.value(exampleTexts.value[1]),
-          "example 2"
-        ),
-      ];
-    else if (exampleText.value)
-      exampleInputs.value = normalizeParseResult(
-        parseInput.value(exampleText.value),
-        "example"
-      );
     transitionPromise.then(() => (dataLoaded.value = true));
     loadTitle(props.year, day);
   } catch (error) {
