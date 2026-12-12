@@ -1,4 +1,4 @@
-import { PriorityQueue } from "@/utils/graph";
+import { _old_PriorityQueue } from "@/utils/graph";
 
 export function solvePart1(graph, start, end) {
     return dijkstraWithPath(graph, start, end).distance;
@@ -25,7 +25,7 @@ export function solvePart2(graph, start, end, blockades, helperGraph) {
 
 function dijkstra(graph, start, end) {
     const distances = {}
-    const pq = new PriorityQueue()
+    const pq = new _old_PriorityQueue()
     for (let node in graph) {
         distances[node] = Infinity;
     }
@@ -49,7 +49,7 @@ function dijkstra(graph, start, end) {
 function dijkstraWithPath(graph, start, end) {
     const distances = {};
     const previous = {};
-    const pq = new PriorityQueue()
+    const pq = new _old_PriorityQueue()
     for (let node in graph) {
         distances[node] = Infinity
         previous[node] = null
