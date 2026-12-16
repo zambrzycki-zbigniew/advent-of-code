@@ -1,15 +1,34 @@
 {
-  "stars": 24,
   "id": 3788958,
   "completion_day_level": {
-    "5": {
+    "8": {
+      "1": {
+        "get_star_ts": 1796710036,
+        "star_index": 18
+      },
       "2": {
-        "get_star_ts": 1796469868,
-        "star_index": 11
+        "star_index": 19,
+        "get_star_ts": 1796716991
+      }
+    },
+    "12": {
+      "1": {
+        "star_index": 27,
+        "get_star_ts": 1797079258
+      },
+      "2": {
+        "star_index": 28,
+        "get_star_ts": 1797079328
+      }
+    },
+    "1": {
+      "2": {
+        "star_index": 1,
+        "get_star_ts": 1796120208
       },
       "1": {
-        "star_index": 10,
-        "get_star_ts": 1796468079
+        "star_index": 0,
+        "get_star_ts": 1796120049
       }
     },
     "6": {
@@ -22,44 +41,54 @@
         "get_star_ts": 1796573678
       }
     },
-    "7": {
-      "2": {
-        "get_star_ts": 1796675408,
-        "star_index": 17
-      },
-      "1": {
-        "get_star_ts": 1796664657,
-        "star_index": 16
-      }
-    },
     "11": {
+      "2": {
+        "star_index": 26,
+        "get_star_ts": 1796995368
+      },
       "1": {
         "get_star_ts": 1796985918,
         "star_index": 25
-      },
-      "2": {
-        "get_star_ts": 1796995368,
-        "star_index": 26
       }
     },
-    "4": {
+    "2": {
       "2": {
-        "get_star_ts": 1796405570,
-        "star_index": 9
+        "get_star_ts": 1796210836,
+        "star_index": 3
       },
       "1": {
-        "get_star_ts": 1796393648,
-        "star_index": 6
+        "star_index": 2,
+        "get_star_ts": 1796207059
       }
     },
-    "12": {
+    "9": {
+      "2": {
+        "get_star_ts": 1796807249,
+        "star_index": 21
+      },
       "1": {
-        "get_star_ts": 1797079258,
-        "star_index": 27
+        "get_star_ts": 1796799082,
+        "star_index": 20
+      }
+    },
+    "5": {
+      "1": {
+        "get_star_ts": 1796468079,
+        "star_index": 10
       },
       "2": {
-        "star_index": 28,
-        "get_star_ts": 1797079328
+        "star_index": 11,
+        "get_star_ts": 1796469868
+      }
+    },
+    "7": {
+      "1": {
+        "star_index": 16,
+        "get_star_ts": 1796664657
+      },
+      "2": {
+        "star_index": 17,
+        "get_star_ts": 1796675408
       }
     },
     "10": {
@@ -68,62 +97,33 @@
         "get_star_ts": 1796899325
       },
       "2": {
-        "get_star_ts": 1796916296,
-        "star_index": 24
+        "star_index": 24,
+        "get_star_ts": 1796916296
       }
     },
     "3": {
-      "1": {
-        "get_star_ts": 1796302769,
-        "star_index": 4
-      },
       "2": {
         "star_index": 5,
         "get_star_ts": 1796310135
-      }
-    },
-    "1": {
-      "1": {
-        "get_star_ts": 1796120049,
-        "star_index": 0
-      },
-      "2": {
-        "get_star_ts": 1796120208,
-        "star_index": 1
-      }
-    },
-    "2": {
-      "1": {
-        "star_index": 2,
-        "get_star_ts": 1796207059
-      },
-      "2": {
-        "get_star_ts": 1796210836,
-        "star_index": 3
-      }
-    },
-    "8": {
-      "2": {
-        "star_index": 19,
-        "get_star_ts": 1796716991
       },
       "1": {
-        "star_index": 18,
-        "get_star_ts": 1796710036
+        "star_index": 4,
+        "get_star_ts": 1796302769
       }
     },
-    "9": {
+    "4": {
       "1": {
-        "star_index": 20,
-        "get_star_ts": 1796799082
+        "star_index": 6,
+        "get_star_ts": 1796393648
       },
       "2": {
-        "get_star_ts": 1796807249,
-        "star_index": 21
+        "get_star_ts": 1796405570,
+        "star_index": 9
       }
     }
   },
-  "name": "zambrzycki-zbigniew",
+  "local_score": 264,
   "last_star_ts": 1797079328,
-  "local_score": 264
+  "name": "zambrzycki-zbigniew",
+  "stars": 24
 }
